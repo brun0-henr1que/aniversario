@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="aniversario" content="width=device-width, initial-scale=1.0">
+    <title>feliz aniversario</title>
+    <style>
+        body {
+            background-color: #FFE4E1; /* Rosa claro suave */
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 275px;
+            overflow: hidden; /* Para os confetes */
+        }
+        h1 {
+            color: #FF69B4; /* Rosa mais escuro */
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            font-size: 7em;
+            margin-bottom: 10px;
+        }
+        #cronometro {
+            font-size: 1.8em;
+            color: #1a1a1a;
+            margin: 30px 0;
+            font-weight: bold;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+            line-height: 1.4;
+            background-color: rgba(240, 91, 165, 0.301);
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        if {
+            color: #FF1493; /* Rosa vibrante */
+            font-size: 3em;
+            display: block;
+            margin-top: 25px;
+        }
+        .btn {
+            background-color: #1a1a1a;
+            color: white;
+            padding: 15px 30px;
+            font-size: 1.2em;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        .btn:hover {
+            background-color: #333;
+            transform: scale(1.05);
+        }
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: #f00;
+            opacity: 0;
+        }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+    <h1>Feliz Aniversario!</h1>
+    <if>ta chegando a hora</if>
+    <div id="cronometro">00:00:00</div>
+    <div>
+    <!-- Player de música: arquivo localizado na pasta do projeto -->
+    <audio id="musica" src="legiao_tempo_perdido.mp3" preload="auto" loop></audio>
+    <button class="btn" onclick="celebrar()">parabens</button>
+    </div>
+
+    <script>
+        function atualizarContagem() {
+            // Data do aniversário (18 de dezembro de 2025)
+            const dataAniversario = new Date('2025-12-18T00:00:00');
+            const agora = new Date();
+            
+            // Calcula a diferença em milissegundos
+            const diferenca = dataAniversario - agora;
+            
+            // Se ainda não chegou a data
+            if (diferenca > 0) {
+                // Converte para dias, horas, minutos e segundos
+                const dias = Math.floor(diferenca / (1000 * 60 * 60 * 24));
+                const horas = Math.floor((diferenca % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutos = Math.floor((diferenca % (1000 * 60 * 60)) / (1000 * 60));
+                const segundos = Math.floor((diferenca % (1000 * 60)) / 1000);
+
+                // Formata e exibe o tempo
+                document.getElementById("cronometro").innerHTML = 
+                    `Faltam ${dias} dias, ${horas} horas, ${minutos} minutos e ${segundos} segundos<br>` ;
+            } else {
+                // Se já chegou a data
+                document.getElementById("cronometro").innerHTML = "Feliz Aniversário de 53 anos! 🎉";
+            }
+        }
+
+        // Atualiza a cada segundo
+        setInterval(atualizarContagem, 1000);
+        // Executa imediatamente para não esperar o primeiro segundo
+        atualizarContagem();
+
+        function celebrar() {
+            // Tenta tocar a música (navegadores permitem por causa da interação do usuário)
+            const audio = document.getElementById('musica');
+            if (audio) {
+                audio.volume = 0.8;
+                audio.play().catch(() => {});
+            }
+
+            confetti({
+                particleCount: 100,
+                spread: 70,
+                origin: { y: 0.6 }
+            });
+
+            // parte do video 
+            setTimeout(function() {
+                window.location.href = 'video.html';
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
